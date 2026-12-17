@@ -991,7 +991,7 @@
             <div class="text-[11px] font-black text-amber-200">بيانات الحساب (تُحفظ في Worker/Firestore ولا تُعرض مرة أخرى)</div>
             ${credForm || '<p class="text-[11px] text-amber-100/60">لا حقول مطلوبة.</p>'}
             ${showBase ? `<label class="block text-[11px] text-amber-100/70">رابط API الأساسي (settings.baseUrl)<input id="chSet_${esc(c.id)}_baseUrl" type="text" value="${esc(baseUrlVal)}" placeholder="https://..." class="mt-1 w-full rounded-lg bg-black border border-amber-500/30 px-3 py-2 text-xs text-white" /></label>` : ''}
-            ${c.type === 'dzship' ? `<label class="block text-[11px] text-amber-100/70">ولاية انطلاق الطرود (رمز الولاية، مثال 16)<input id="chSet_${esc(c.id)}_originWilaya" type="number" min="1" max="58" value="${esc(c.settings?.originWilaya || '')}" placeholder="16" class="mt-1 w-full rounded-lg bg-black border border-amber-500/30 px-3 py-2 text-xs text-white" /></label>` : ''}
+            ${c.type === 'dzship' ? `<label class="block text-[11px] text-amber-100/70">ولاية انطلاق الطرود * (مطلوبة لاختبار اعتماد الشركة وجلب الأسعار، الرمز 1–58)<input id="chSet_${esc(c.id)}_originWilaya" type="number" min="1" max="58" value="${esc(c.settings?.originWilaya || '')}" placeholder="16" class="mt-1 w-full rounded-lg bg-black border border-amber-500/30 px-3 py-2 text-xs text-white" /></label>` : ''}
             ${genericForm}
             <button type="button" onclick="carrierHubSave('${esc(c.id)}')" class="px-3 py-1.5 rounded-lg bg-amber-500 text-black text-[11px] font-black">💾 حفظ الحساب</button>
             <p class="text-[10px] text-amber-100/50 leading-5">${esc(c.notes || '')}${c.endpointsVerified === false ? ' ⚠️ مسارات هذا الـ Adapter لم تُختبر حيًا بعد؛ تحقق من الاتصال والمزامنة قبل الاعتماد.' : ''}</p>
