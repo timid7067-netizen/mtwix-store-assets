@@ -961,7 +961,10 @@
         return `<div class="rounded-2xl border ${open ? 'border-amber-300/60' : 'border-amber-500/20'} bg-[#151109] p-3.5 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <button type="button" onclick="carrierHubOpen('${esc(c.id)}')" class="text-right flex-1 min-w-[160px]">
-              <div class="text-sm font-black text-amber-100">${esc(c.name)} ${c.isDefault ? '<span class="text-[10px] text-emerald-300">★ افتراضية</span>' : ''} ${c.enabled === false ? '<span class="text-[10px] text-rose-300">(معطّلة)</span>' : ''}</div>
+              <div class="flex items-center gap-2.5">
+                ${c.logoUrl ? `<img src="${esc(c.logoUrl)}" alt="${esc(c.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" class="w-10 h-10 shrink-0 rounded-lg bg-white object-contain p-1" />` : ''}
+                <div class="text-sm font-black text-amber-100">${esc(c.name)} ${c.isDefault ? '<span class="text-[10px] text-emerald-300">★ افتراضية</span>' : ''} ${c.enabled === false ? '<span class="text-[10px] text-rose-300">(معطّلة)</span>' : ''}</div>
+              </div>
               <div class="text-[10px] text-amber-100/50">${esc(c.adapter || c.type)} • ${c.hasCredentials ? 'بيانات الحساب مكتملة' : 'ينقص: ' + esc((c.missing || []).join('، '))}</div>
             </button>
             <span class="px-2.5 py-1 rounded-full border text-[10px] font-black ${meta[1]}">${meta[0]}</span>
