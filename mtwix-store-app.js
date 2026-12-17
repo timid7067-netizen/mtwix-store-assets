@@ -876,6 +876,8 @@
       const readSetting = key => (document.getElementById(`chSet_${id}_${key}`)?.value || '').trim();
       const baseUrl = readSetting('baseUrl');
       if (baseUrl) settings.baseUrl = baseUrl;
+      const originWilaya = readSetting('originWilaya');
+      if (originWilaya) settings.originWilaya = originWilaya;
       if (c.type === 'generic') {
         ['endpointUrl','testUrl','wilayasUrl','communesUrl','wilayaCodeField','wilayaNameField','wilayasDataPath','communeIdField','communeNameField','communeWilayaField','communesDataPath','authHeaderName','authPrefix','codeHeaderName'].forEach(k => { const v = readSetting(k); if (v) settings[k] = v; });
         const tpl = readSetting('payloadTemplate');
@@ -937,7 +939,7 @@
             <input id="chCred_${esc(c.id)}_${esc(f.key)}" type="${f.secret ? 'password' : 'text'}" autocomplete="off" value="" placeholder="${f.filled ? (f.secret ? esc(f.preview) + ' (محفوظ — اتركه فارغًا للإبقاء)' : esc(f.preview)) : 'غير مُدخل'}" class="mt-1 w-full rounded-lg bg-black border border-amber-500/30 px-3 py-2 text-xs text-white" />
           </label>`).join('');
         const baseUrlVal = c.settings?.baseUrl || '';
-        const showBase = ['mdm', 'elogistia', 'generic'].includes(c.type);
+        const showBase = ['mdm', 'elogistia', 'ecotrack', 'generic'].includes(c.type);
         const genericSettings = c.settings || {};
         const genericField = (key, label, placeholder = '', wide = false) => `<label class="block text-[11px] text-amber-100/70 ${wide ? 'sm:col-span-2' : ''}">${label}<input id="chSet_${esc(c.id)}_${key}" type="text" value="${esc(genericSettings[key] || '')}" placeholder="${esc(placeholder)}" class="mt-1 w-full rounded-lg bg-black border border-amber-500/30 px-3 py-2 text-xs text-white" dir="ltr"/></label>`;
         const genericForm = c.type === 'generic' ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -989,6 +991,7 @@
             <div class="text-[11px] font-black text-amber-200">بيانات الحساب (تُحفظ في Worker/Firestore ولا تُعرض مرة أخرى)</div>
             ${credForm || '<p class="text-[11px] text-amber-100/60">لا حقول مطلوبة.</p>'}
             ${showBase ? `<label class="block text-[11px] text-amber-100/70">رابط API الأساسي (settings.baseUrl)<input id="chSet_${esc(c.id)}_baseUrl" type="text" value="${esc(baseUrlVal)}" placeholder="https://..." class="mt-1 w-full rounded-lg bg-black border border-amber-500/30 px-3 py-2 text-xs text-white" /></label>` : ''}
+            ${c.type === 'dzship' ? `<label class="block text-[11px] text-amber-100/70">ولاية انطلاق الطرود (رمز الولاية، مثال 16)<input id="chSet_${esc(c.id)}_originWilaya" type="number" min="1" max="58" value="${esc(c.settings?.originWilaya || '')}" placeholder="16" class="mt-1 w-full rounded-lg bg-black border border-amber-500/30 px-3 py-2 text-xs text-white" /></label>` : ''}
             ${genericForm}
             <button type="button" onclick="carrierHubSave('${esc(c.id)}')" class="px-3 py-1.5 rounded-lg bg-amber-500 text-black text-[11px] font-black">💾 حفظ الحساب</button>
             <p class="text-[10px] text-amber-100/50 leading-5">${esc(c.notes || '')}${c.endpointsVerified === false ? ' ⚠️ مسارات هذا الـ Adapter لم تُختبر حيًا بعد؛ تحقق من الاتصال والمزامنة قبل الاعتماد.' : ''}</p>
